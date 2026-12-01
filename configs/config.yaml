@@ -1,0 +1,32 @@
+server:
+  addr: ":8080"
+  mode: "release" # debug / release / test
+  read_timeout: 5s
+  write_timeout: 10s
+
+mysql:
+  dsn: "root:seckill123@tcp(127.0.0.1:3306)/seckill?charset=utf8mb4&parseTime=True&loc=Local"
+  max_open_conns: 100
+  max_idle_conns: 20
+  conn_max_lifetime: 30m
+
+redis:
+  addr: "127.0.0.1:6379"
+  password: ""
+  db: 0
+  pool_size: 200
+
+rabbitmq:
+  url: "amqp://guest:guest@127.0.0.1:5672/"
+  queue: "seckill.order"
+  dlx_exchange: "seckill.order.dlx"
+  dlq: "seckill.order.dead"
+  max_retry: 3
+
+jwt:
+  secret: "change-me-in-production"
+  expire: 24h
+
+ratelimit:
+  capacity: 30        # 令牌桶容量
+  refill_rate: 15     # 每秒补充令牌数
